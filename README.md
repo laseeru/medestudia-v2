@@ -1,5 +1,30 @@
 # MedEstudia
 
+**Live:** [medestudia-v2.vercel.app](https://medestudia-v2.vercel.app) · Bilingual (Spanish / English) AI study platform for Cuban medical students · Sole developer: Abdul-Rashid Dasana Abdulai, MD
+
+## Overview (English)
+
+Many mainstream AI services are blocked in Cuba, connections are slow, and general-purpose tools do not follow the Cuban medical curriculum. MedEstudia gives Spanish-speaking medical students exam-style questions, quizzes, topic explanations and structured clinical-guideline summaries, organised by preclinical subjects and clinical rotations.
+
+- **Retrieval-augmented generation (RAG)** over a curated corpus of **38 Cuban medical textbooks** (**42,572 passages** after filtering corrupted OCR text): Azure OpenAI `text-embedding-3-small` (512 dimensions), Supabase Postgres + pgvector (HNSW, cosine), k = 5.
+- **Inline citations** (`[S1]…[S5]`). The server **removes any citation that does not point to a retrieved passage**, and answers are flagged when no relevant passage was found.
+- Generation with DeepSeek-V3.1 through a serverless proxy, so API keys never reach the client.
+- **141 automated tests** (Vitest).
+- Platform component of the Faculty of Medical Sciences “Julio Trigo López” R&D project on AI in medical training and clinical care (2026–2028). 3rd place, Monash Global Medical AI Challenge 2025 (competition prototype).
+
+### Evaluation status (read before citing)
+
+- **Not yet evaluated.** A formal evaluation (retrieval Recall@k / MRR / nDCG on a labelled question set, and physician-graded accuracy and faithfulness against a no-retrieval baseline) is designed but **has not been run**.
+- An early check already showed that **an answer can cite a real source and still be clinically wrong**. This is why the planned outcome is faithfulness, not citation presence.
+- The similarity threshold (0.50) is a provisional separation check, not a calibrated value. Known limitations are listed in [`docs/research/retrieval-design.md`](docs/research/retrieval-design.md).
+- Study material only, **not clinical guidance**.
+
+Built with AI-assisted coding tools.
+
+---
+
+## Descripción (español)
+
 MedEstudia es una aplicación web educativa diseñada para apoyar el estudio de estudiantes de Medicina en Cuba.  
 Integra flujos de estudio preclínico y clínico con herramientas interactivas basadas en IA, en modo estrictamente educativo.
 
@@ -43,7 +68,7 @@ Integra flujos de estudio preclínico y clínico con herramientas interactivas b
   - React Query para estados asíncronos
   - Contextos propios para idioma y estado de la IA
 
-- **Backend (prototipo)**
+- **Backend**
   - Endpoint `/api/ai` implementado como función serverless (compatible con Vercel)
   - Integración con proveedores de modelos de lenguaje vía API tipo OpenAI
 
